@@ -178,6 +178,28 @@
   .why p{font-size:15px;color:var(--muted)}
 
   /* CTA */
+  /* CEO message */
+  .ceo{background:var(--bg);position:relative;overflow:hidden}
+  .ceo::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(247,152,29,.12),transparent 70%)}
+  .ceo-grid{display:grid;grid-template-columns:360px 1fr;gap:72px;align-items:center;position:relative}
+  .ceo-photo{position:relative;margin:14px 14px 40px 0}
+  .ceo-photo::before{content:"";position:absolute;inset:-14px -14px 14px 14px;border-radius:26px;background:linear-gradient(135deg,var(--blue),var(--orange))}
+  .ceo-photo img{position:relative;display:block;width:100%;height:auto;aspect-ratio:5/7;object-fit:cover;object-position:center top;border-radius:22px;box-shadow:0 24px 50px rgba(14,30,51,.22)}
+  .ceo-tag{position:absolute;left:22px;right:22px;bottom:-30px;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 16px 36px rgba(14,30,51,.16);display:flex;align-items:center;gap:12px}
+  .ceo-tag svg{width:38px;height:38px;flex:none}
+  .ceo-tag b{display:block;font:700 17px Poppins;color:var(--navy);line-height:1.2}
+  .ceo-tag span{font-size:13.5px;color:var(--muted)}
+  .ceo-msg h2{font-size:clamp(30px,3.6vw,42px);font-weight:800;margin-bottom:22px}
+  .ceo-msg .q{width:46px;height:46px;color:var(--orange);margin-bottom:10px}
+  .ceo-msg p{font-size:17.5px;margin-bottom:16px}
+  .ceo-msg p.lead{font-size:19px;color:var(--navy);font-weight:500}
+  .ceo-msg .promise{border-left:4px solid var(--orange);background:#fff;padding:16px 20px;border-radius:0 14px 14px 0;color:var(--navy);font-weight:500;box-shadow:0 8px 24px rgba(14,30,51,.06)}
+  .ceo-sign{margin-top:26px;display:flex;align-items:center;gap:14px}
+  .ceo-sign .sig{font:italic 600 30px/1 "Brush Script MT","Segoe Script",cursive;color:var(--blue)}
+  .ceo-sign .who{border-left:2px solid var(--line);padding-left:14px;font-size:14.5px;color:var(--muted);line-height:1.4}
+  .ceo-sign .who b{display:block;color:var(--navy);font:700 16px Poppins}
+  @media (max-width:900px){.ceo-grid{grid-template-columns:1fr;gap:56px}.ceo-photo{max-width:300px;width:82%;margin:14px auto 40px}.ceo-msg{text-align:left}}
+  .ceo + .cta{padding-top:96px}
   .cta{padding:0 0 96px}
   .cta-box{border-radius:28px;padding:64px 48px;text-align:center;color:#fff;position:relative;overflow:hidden;
     background:radial-gradient(500px 300px at 100% 0%,rgba(247,152,29,.45),transparent 60%),linear-gradient(135deg,var(--blue),#0A4F86 60%,var(--ink))}
@@ -346,6 +368,7 @@
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"KTR Tech",
  "description":"Software company building websites, mobile apps and business systems.",
  "slogan":"Building Software That Moves You Forward",
+ "founder":{"@type":"Person","name":"Kaniwe Timothy","jobTitle":"CEO"},
  "telephone":"+256703918894","email":"kaniwetimothy@gmail.com",
  "address":{"@type":"PostalAddress","addressLocality":"Kansanga, Muyenga, Kampala","addressCountry":"UG"},
  "areaServed":"Uganda","priceRange":"Websites from UGX 400,000 (negotiable)",
@@ -620,6 +643,28 @@
       <div class="why reveal"><div class="ico o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><div><h3>Found on Google</h3><p>Built so customers can find you when they search.</p></div></div>
       <div class="why reveal"><div class="ico b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div><h3>Safe &amp; secure</h3><p>Secure hosting, SSL and backups to protect your data.</p></div></div>
       <div class="why reveal"><div class="ico o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></div><div><h3>Real support</h3><p>Talk to a real person on WhatsApp whenever you need help.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CEO MESSAGE -->
+<section class="ceo" id="ceo">
+  <div class="wrap ceo-grid">
+    <div class="ceo-photo reveal">
+      <img src="ceo.jpg" alt="Kaniwe Timothy, CEO of KTR Tech" width="800" height="1120" loading="lazy">
+      <div class="ceo-tag"><svg aria-hidden="true"><use href="#logo"/></svg><div><b>Kaniwe Timothy</b><span>Chief Executive Officer, KTR Tech</span></div></div>
+    </div>
+    <div class="ceo-msg reveal">
+      <span class="eyebrow">A message from our CEO</span>
+      <h2>Thank you for being here</h2>
+      <svg class="q" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.6 6C6.5 7.4 4.5 10.2 4.5 13.6V18h5.6v-5.6H7.3c0-2 1.2-3.7 3.1-4.6L9.6 6zm9 0c-3.1 1.4-5.1 4.2-5.1 7.6V18h5.6v-5.6h-2.8c0-2 1.2-3.7 3.1-4.6L18.6 6z"/></svg>
+      <p class="lead">Thank you for visiting KTR Tech. Whether you are a client, a partner, or simply finding out what we do, we truly appreciate your time.</p>
+      <p>To everyone who has trusted us with a project, recommended us to a friend, or encouraged us along the way: thank you. Your support is what keeps us growing.</p>
+      <p class="promise">Our promise to you is simple: every website, app and system we build will be made with care, delivered on time, and finished to the highest quality.</p>
+      <div class="ceo-sign">
+        <span class="sig">Kaniwe Timothy</span>
+        <span class="who"><b>Kaniwe Timothy</b>CEO, KTR Tech</span>
+      </div>
     </div>
   </div>
 </section>
