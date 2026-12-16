@@ -318,6 +318,11 @@
   .pcard .sys p{color:#C4D4E6;font-size:15px}
   .ph-sm img{object-position:center 30%}
   .ph-main img{object-position:12% center}
+  .form .direct{width:100%;justify-content:center;font-size:18px;padding:17px 26px;position:relative}
+  .form .divider{display:flex;align-items:center;gap:12px;color:#A9BED6;font-size:13px;font-weight:600;margin:24px 0 18px;position:relative;white-space:nowrap}
+  .form .divider::before,.form .divider::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.16)}
+  .visual .mock{position:absolute;left:-6%;top:50%;transform:translateY(-50%);width:114%;height:auto;filter:drop-shadow(0 30px 40px rgba(14,30,51,.25));z-index:1}
+  @media (max-width:960px){.visual{height:auto;aspect-ratio:1.45;padding:0}.visual .mock{left:3%;width:94%}}
   /* ---- about ---- */
   .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
   @media (max-width:900px){.about-grid{grid-template-columns:1fr;gap:40px}}
@@ -400,9 +405,7 @@
       </div>
     </div>
     <div class="visual">
-      <div class="ph ph-main"><img src="https://images.unsplash.com/photo-1678690832311-bb6e361989ca?auto=format&fit=crop&w=1000&q=80" alt="Laptop showing a modern business website" loading="eager"></div>
-      <div class="ph ph-sm"><img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=600&q=80" alt="Hand holding a phone with a mobile app dashboard" loading="eager"></div>
-      <svg class="deco" aria-hidden="true"><use href="#logo"/></svg>
+      <img class="mock" src="mockup.png" alt="A KTR Tech website shown on a laptop and a phone" loading="eager">
       <div class="chip c2" aria-hidden="true"><em>💻</em>Websites &amp; Apps</div>
       <div class="chip c1" aria-hidden="true"><em>⚙️</em>Business Systems</div>
       <div class="chip c3" aria-hidden="true"><em>💰</em>Websites from UGX 400,000</div>
@@ -566,9 +569,11 @@
 
     <form class="form reveal" id="quote" autocomplete="on">
       <h3>Tell us about your project</h3>
-      <p>This sends your details straight to our WhatsApp. No email, no waiting.</p>
+      <p>The quickest way: tap below and chat with us directly on WhatsApp.</p>
+      <a class="btn btn-wa direct" href="#" data-wa="Hello KTR Tech! 👋 I'd like to talk about a project."><svg><use href="#i-wa"/></svg>Chat with us on WhatsApp now</a>
+      <div class="divider"><span>or fill in some details (optional)</span></div>
       <div class="f2">
-        <div class="field"><label for="q-name">Your name</label><input id="q-name" placeholder="e.g. Sarah" required></div>
+        <div class="field"><label for="q-name">Your name</label><input id="q-name" placeholder="e.g. Sarah"></div>
         <div class="field"><label for="q-biz">Business / organisation</label><input id="q-biz" placeholder="e.g. Sunrise Hotel"></div>
       </div>
       <div class="f2">
@@ -578,7 +583,7 @@
           <select id="q-when"><option>As soon as possible</option><option>Within 2 weeks</option><option>Within 1 month</option><option>Just asking for now</option></select></div>
       </div>
       <div class="field"><label for="q-msg">Describe what you want</label><textarea id="q-msg" placeholder="Pages you want, features, examples of websites you like, your budget..."></textarea></div>
-      <button class="btn btn-wa" type="submit"><svg><use href="#i-wa"/></svg>Send on WhatsApp</button>
+      <button class="btn btn-ghost" type="submit"><svg><use href="#i-wa"/></svg>Send these details on WhatsApp</button>
       <div class="or">Prefer to talk? <a href="tel:+256703918894">Call +256 703 918 894</a></div>
     </form>
   </div>
@@ -704,7 +709,7 @@
     const lines = [
       "Hello KTR Tech! 👋",
       "",
-      "*Name:* " + v("q-name"),
+      v("q-name") ? "*Name:* " + v("q-name") : "",
       v("q-biz") ? "*Business:* " + v("q-biz") : "",
       "*I need:* " + v("q-type"),
       "*When:* " + v("q-when"),
