@@ -181,11 +181,12 @@
   /* CEO message */
   .ceo{background:var(--bg);position:relative;overflow:hidden}
   .ceo::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(247,152,29,.12),transparent 70%)}
-  .ceo-grid{display:grid;grid-template-columns:360px 1fr;gap:72px;align-items:center;position:relative}
-  .ceo-photo{position:relative;margin:14px 14px 40px 0}
-  .ceo-photo::before{content:"";position:absolute;inset:-14px -14px 14px 14px;border-radius:26px;background:linear-gradient(135deg,var(--blue),var(--orange))}
-  .ceo-photo img{position:relative;display:block;width:100%;height:auto;aspect-ratio:5/7;object-fit:cover;object-position:center top;border-radius:22px;box-shadow:0 24px 50px rgba(14,30,51,.22)}
-  .ceo-tag{position:absolute;left:22px;right:22px;bottom:-30px;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 16px 36px rgba(14,30,51,.16);display:flex;align-items:center;gap:12px}
+  .ceo-grid{display:grid;grid-template-columns:340px 1fr;gap:72px;align-items:center;position:relative}
+  .ceo-photo{position:relative;margin:14px 14px 0 0}
+  .ceo-frame{position:relative}
+  .ceo-frame::before{content:"";position:absolute;inset:-14px -14px 14px 14px;border-radius:26px;background:linear-gradient(135deg,var(--blue),var(--orange))}
+  .ceo-photo img{position:relative;display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 24px 50px rgba(14,30,51,.22)}
+  .ceo-tag{position:relative;margin:30px 0 0 14px;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:0 16px 36px rgba(14,30,51,.16);display:flex;align-items:center;gap:12px}
   .ceo-tag svg{width:38px;height:38px;flex:none}
   .ceo-tag b{display:block;font:700 17px Poppins;color:var(--navy);line-height:1.2}
   .ceo-tag span{font-size:13.5px;color:var(--muted)}
@@ -198,7 +199,7 @@
   .ceo-sign .sig{font:italic 600 30px/1 "Brush Script MT","Segoe Script",cursive;color:var(--blue)}
   .ceo-sign .who{border-left:2px solid var(--line);padding-left:14px;font-size:14.5px;color:var(--muted);line-height:1.4}
   .ceo-sign .who b{display:block;color:var(--navy);font:700 16px Poppins}
-  @media (max-width:900px){.ceo-grid{grid-template-columns:1fr;gap:56px}.ceo-photo{max-width:300px;width:82%;margin:14px auto 40px}.ceo-msg{text-align:left}}
+  @media (max-width:900px){.ceo-grid{grid-template-columns:1fr;gap:56px}.ceo-photo{max-width:300px;width:82%;margin:14px auto 0}.ceo-msg{text-align:left}}
   .ceo + .cta{padding-top:96px}
   .cta{padding:0 0 96px}
   .cta-box{border-radius:28px;padding:64px 48px;text-align:center;color:#fff;position:relative;overflow:hidden;
@@ -651,7 +652,7 @@
 <section class="ceo" id="ceo">
   <div class="wrap ceo-grid">
     <div class="ceo-photo reveal">
-      <img src="ceo.jpg" alt="Kaniwe Timothy, CEO of KTR Tech" width="800" height="1120" loading="lazy">
+      <div class="ceo-frame"><img src="ceo.jpg?v=2" alt="Kaniwe Timothy, CEO of KTR Tech" width="800" height="1424" loading="lazy"></div>
       <div class="ceo-tag"><svg aria-hidden="true"><use href="#logo"/></svg><div><b>Kaniwe Timothy</b><span>Chief Executive Officer, KTR Tech</span></div></div>
     </div>
     <div class="ceo-msg reveal">
