@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KTR Tech | Building Software That Moves You Forward</title>
+<meta name="description" content="KTR Tech builds websites, mobile apps and business software. Chat with us on WhatsApp or call +256 703 918 894 to start your project.">
+<meta property="og:title" content="KTR Tech | Building Software That Moves You Forward">
+<meta property="og:description" content="Websites, mobile apps and business systems. Chat with us on WhatsApp: +256 703 918 894">
+<meta property="og:image" content="https://kaniwe-timothy.github.io/ktr-tech/og-image.png">
+<meta property="og:url" content="https://kaniwe-timothy.github.io/ktr-tech/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E1E33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 282 300'%3E%3Cpolygon points='5,0 147,0 280,145 137,145' fill='%230B6DB3'/%3E%3Cpolygon points='130,164 270,164 147,300 0,300' fill='%23F7981D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#24405F; --ink:#0E1E33; --ink2:#132A47;
+    --blue:#0B6DB3; --blue-l:#3FA2E8; --orange:#F7981D; --orange-d:#E07F00;
+    --bg:#F5F8FC; --text:#33475E; --muted:#6B7E95; --line:#E2E9F2;
+    --wa:#25D366; --wa-d:#1DA851;
+    --r:18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--text);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+  h1,h2,h3,.brand{font-family:Poppins,sans-serif;color:var(--navy);line-height:1.15}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:min(1160px,92%);margin:auto}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:16px;padding:15px 26px;border-radius:999px;border:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-wa{background:var(--wa);color:#fff;box-shadow:0 10px 24px rgba(37,211,102,.35)}
+  .btn-wa:hover{background:var(--wa-d)}
+  .btn-orange{background:var(--orange);color:#fff;box-shadow:0 10px 24px rgba(247,152,29,.35)}
+  .btn-orange:hover{background:var(--orange-d)}
+  .btn-ghost{background:rgba(255,255,255,.08);color:#fff;border:1.5px solid rgba(255,255,255,.25)}
+  .btn-ghost:hover{background:rgba(255,255,255,.16)}
+  .btn-sm{padding:10px 18px;font-size:14px}
+
+  /* ---------- Logo ---------- */
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:24px;letter-spacing:.5px}
+  .brand svg{height:30px;width:28px}
+  .brand small{font-size:13px;font-weight:700;letter-spacing:3px;opacity:.75;margin-left:2px}
+
+  /* ---------- Nav ---------- */
+  header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+  header.scrolled{background:rgba(14,30,51,.92);backdrop-filter:blur(12px);box-shadow:0 6px 24px rgba(0,0,0,.18)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .nav .brand{color:#fff}
+  .nav-links{display:flex;gap:30px;color:rgba(255,255,255,.8);font-weight:500;font-size:15px}
+  .nav-links a:hover{color:var(--orange)}
+  .nav-cta{display:flex;gap:10px}
+  @media (max-width:900px){.nav-links{display:none}}
+  @media (max-width:520px){.nav-cta .call-txt{display:none}.nav-cta .btn{padding:10px 13px}}
+
+  /* ---------- Hero ---------- */
+  .hero{position:relative;overflow:hidden;color:#fff;padding:150px 0 110px;
+    background:radial-gradient(900px 500px at 85% 10%,rgba(11,109,179,.55),transparent 60%),
+               radial-gradient(700px 500px at 0% 100%,rgba(247,152,29,.22),transparent 60%),
+               linear-gradient(160deg,var(--ink) 0%,var(--ink2) 55%,#0F2F52 100%)}
+  .hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(180deg,#000 30%,transparent)}
+  .hero-grid{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);padding:7px 16px;border-radius:999px;font-size:14px;color:#cfe3f7}
+  .pill i{width:8px;height:8px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 4px rgba(37,211,102,.25)}
+  .hero h1{color:#fff;font-size:clamp(38px,5.4vw,64px);font-weight:800;margin:22px 0 20px;letter-spacing:-.5px}
+  .hero h1 .o{color:var(--orange)}
+  .hero h1 .b{background:linear-gradient(90deg,#5BB6F5,#9AD3FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.lead{font-size:19px;color:#C4D4E6;max-width:540px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 26px}
+  .hero-note{display:flex;flex-wrap:wrap;gap:22px;font-size:14px;color:#9FB6CF}
+  .hero-note span{display:flex;align-items:center;gap:7px}
+  .hero-note svg{width:17px;height:17px;color:var(--orange)}
+
+  /* hero visual */
+  .visual{position:relative;height:440px}
+  .browser{position:absolute;right:0;top:10px;width:92%;background:#fff;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden;animation:float 6s ease-in-out infinite}
+  .browser .bar{display:flex;gap:7px;align-items:center;padding:12px 14px;background:#EEF3F9}
+  .browser .bar i{width:11px;height:11px;border-radius:50%;background:#FF6159}.browser .bar i:nth-child(2){background:#FFBD2E}.browser .bar i:nth-child(3){background:#28C941}
+  .browser .bar b{flex:1;margin-left:10px;height:22px;border-radius:6px;background:#fff;font:500 12px Inter;color:#8aa;display:flex;align-items:center;padding-left:10px}
+  .page{padding:22px}
+  .page .hb{height:120px;border-radius:12px;background:linear-gradient(120deg,var(--blue),#2A8BD6 60%,var(--orange));position:relative;overflow:hidden}
+  .page .hb::after{content:"";position:absolute;left:20px;top:26px;width:46%;height:14px;border-radius:7px;background:rgba(255,255,255,.9);box-shadow:0 26px 0 -2px rgba(255,255,255,.55),0 52px 0 -4px rgba(255,255,255,.9)}
+  .page .row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
+  .page .row div{height:78px;border-radius:10px;background:#F1F5FA;border:1px solid var(--line)}
+  .page .row div::before{content:"";display:block;width:26px;height:26px;border-radius:8px;margin:12px;background:#D6E7F6}
+  .page .row div:nth-child(2)::before{background:#FDE3C0}
+  .phone{position:absolute;left:0;bottom:0;width:170px;height:320px;background:var(--ink);border-radius:30px;padding:10px;box-shadow:0 30px 60px rgba(0,0,0,.5);border:2px solid #2B4A70;animation:float 6s ease-in-out -3s infinite}
+  .phone .scr{height:100%;border-radius:22px;background:#fff;padding:14px 12px;display:flex;flex-direction:column;gap:9px}
+  .phone .scr .t{height:52px;border-radius:12px;background:linear-gradient(135deg,var(--orange),#FFB75A)}
+  .phone .scr .l{height:10px;border-radius:5px;background:#E3EBF4}.phone .scr .l.s{width:60%}
+  .phone .scr .c{flex:1;border-radius:12px;background:#EAF3FC;border:1px solid var(--line)}
+  .phone .scr .k{height:32px;border-radius:999px;background:var(--wa)}
+  .chip{position:absolute;display:flex;align-items:center;gap:9px;background:#fff;color:var(--navy);font:600 14px Poppins;padding:10px 16px;border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.3);animation:float 5s ease-in-out infinite}
+  .chip em{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:15px}
+  .chip.c1{right:-10px;bottom:40px;animation-delay:-1s}.chip.c1 em{background:#FFF1DE}
+  .chip.c2{left:120px;top:-6px;animation-delay:-2.5s}.chip.c2 em{background:#E1F0FC}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  @media (max-width:960px){.hero-grid{grid-template-columns:1fr}.visual{height:380px;max-width:520px;width:100%;margin:10px auto 0}}
+  @media (max-width:520px){.hero{padding-top:120px}.visual{height:320px}.phone{width:130px;height:250px}.chip.c2{left:60px}.chip{font-size:12px;padding:8px 12px}}
+
+  /* ---------- Sections ---------- */
+  section{padding:96px 0}
+  .eyebrow{display:inline-block;font:700 13px Poppins;letter-spacing:2.5px;text-transform:uppercase;color:var(--orange);margin-bottom:12px}
+  .head{text-align:center;max-width:660px;margin:0 auto 54px}
+  .head h2{font-size:clamp(30px,3.6vw,42px);font-weight:800;margin-bottom:14px}
+  .head p{color:var(--muted);font-size:17px}
+
+  /* services */
+  .services{background:var(--bg)}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  @media (max-width:900px){.grid3{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:600px){.grid3{grid-template-columns:1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:32px 28px;transition:transform .25s,box-shadow .25s,border-color .25s;position:relative;overflow:hidden}
+  .card::after{content:"";position:absolute;left:0;top:0;height:4px;width:0;background:linear-gradient(90deg,var(--blue),var(--orange));transition:width .35s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(20,50,90,.12);border-color:transparent}
+  .card:hover::after{width:100%}
+  .ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin-bottom:20px}
+  .ico svg{width:28px;height:28px}
+  .ico.b{background:#E3F0FB;color:var(--blue)} .ico.o{background:#FFF0DC;color:var(--orange-d)}
+  .card h3{font-size:20px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:15.5px}
+  .card a.more{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-weight:600;font-size:15px;color:var(--blue)}
+  .card a.more:hover{color:var(--orange-d)}
+
+  /* website types */
+  .types-box{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}
+  @media (max-width:900px){.types-box{grid-template-columns:1fr}}
+  .types h2{font-size:clamp(30px,3.6vw,42px);font-weight:800;margin-bottom:14px}
+  .types>p{color:var(--muted);font-size:17px;margin-bottom:26px}
+  .tlist{display:flex;flex-wrap:wrap;gap:12px}
+  .tlist button{font:600 15px Inter;color:var(--navy);background:#fff;border:1.5px solid var(--line);padding:12px 18px;border-radius:12px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all .2s}
+  .tlist button:hover{border-color:var(--wa);background:#EFFCF3;color:#137a3c;transform:translateY(-2px)}
+  .tlist button span{font-size:18px}
+  .tip{margin-top:20px;font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center}
+  .tip svg{width:18px;height:18px;color:var(--wa);flex:none}
+
+  /* quote form */
+  .form{background:linear-gradient(165deg,var(--ink),#173A63);border-radius:24px;padding:36px;color:#fff;box-shadow:0 30px 70px rgba(14,30,51,.28);position:relative;overflow:hidden}
+  .form::before{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(247,152,29,.35),transparent 70%)}
+  .form h3{color:#fff;font-size:24px;margin-bottom:6px;position:relative}
+  .form>p{color:#A9BED6;font-size:15px;margin-bottom:22px;position:relative}
+  .f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:520px){.f2{grid-template-columns:1fr}.form{padding:26px 20px}}
+  .field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;position:relative}
+  .field label{font-size:13px;font-weight:600;color:#C9D8EA}
+  .field input,.field select,.field textarea{font:15px Inter;color:#fff;background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.14);border-radius:12px;padding:13px 14px;outline:none;transition:border .2s,background .2s;width:100%}
+  .field select option{color:var(--navy)}
+  .field textarea{resize:vertical;min-height:96px}
+  .field input::placeholder,.field textarea::placeholder{color:#7F97B3}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange);background:rgba(255,255,255,.11)}
+  .form .btn{width:100%;justify-content:center;margin-top:6px;font-size:17px}
+  .form .or{text-align:center;margin-top:14px;font-size:14px;color:#A9BED6;position:relative}
+  .form .or a{color:var(--orange);font-weight:600}
+
+  /* steps */
+  .steps{background:var(--bg)}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:s}
+  @media (max-width:900px){.grid4{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.grid4{grid-template-columns:1fr}}
+  .step{background:#fff;border-radius:var(--r);padding:30px 26px;border:1px solid var(--line);position:relative}
+  .step::before{counter-increment:s;content:"0" counter(s);font:800 44px Poppins;color:transparent;-webkit-text-stroke:1.5px #C9D9EA;position:absolute;right:20px;top:14px}
+  .step .ico{margin-bottom:16px}
+  .step h3{font-size:19px;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:15px}
+
+  /* why */
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  @media (max-width:900px){.why-grid{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.why-grid{grid-template-columns:1fr}}
+  .why{display:flex;gap:16px;padding:22px;border-radius:16px;transition:background .2s}
+  .why:hover{background:var(--bg)}
+  .why .ico{width:48px;height:48px;border-radius:14px;margin:0;flex:none}
+  .why .ico svg{width:24px;height:24px}
+  .why h3{font-size:17px;margin-bottom:4px}
+  .why p{font-size:15px;color:var(--muted)}
+
+  /* CTA */
+  .cta{padding:0 0 96px}
+  .cta-box{border-radius:28px;padding:64px 48px;text-align:center;color:#fff;position:relative;overflow:hidden;
+    background:radial-gradient(500px 300px at 100% 0%,rgba(247,152,29,.45),transparent 60%),linear-gradient(135deg,var(--blue),#0A4F86 60%,var(--ink))}
+  .cta-box h2{color:#fff;font-size:clamp(28px,3.6vw,44px);font-weight:800;margin-bottom:14px}
+  .cta-box p{color:#D3E5F6;font-size:18px;max-width:560px;margin:0 auto 30px}
+  .cta-box .row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .cta-box .num{margin-top:22px;font:700 22px Poppins;letter-spacing:1px}
+  @media (max-width:520px){.cta-box{padding:46px 22px}}
+
+  /* footer */
+  footer{background:var(--ink);color:#9FB2C8;padding:56px 0 30px;font-size:15px}
+  .foot{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+  @media (max-width:760px){.foot{grid-template-columns:1fr}}
+  footer .brand{color:#fff;margin-bottom:14px}
+  footer h4{color:#fff;font:600 16px Poppins;margin-bottom:14px}
+  footer li{list-style:none;margin-bottom:9px}
+  footer a:hover{color:var(--orange)}
+  .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:40px;padding-top:22px;font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+  /* floating WhatsApp */
+  .fab{position:fixed;right:22px;bottom:22px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 30px rgba(37,211,102,.5);transition:transform .2s}
+  .fab:hover{transform:scale(1.08)}
+  .fab svg{width:34px;height:34px;color:#fff}
+  .fab::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--wa);animation:ring 2s infinite}
+  .fab-tip{position:fixed;right:96px;bottom:36px;z-index:60;background:#fff;color:var(--navy);font:600 14px Inter;padding:9px 14px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.15);white-space:nowrap}
+  .fab-tip::after{content:"";position:absolute;right:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-right:0;border-left-color:#fff}
+  @media (max-width:520px){.fab-tip{display:none}}
+  @keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.6);opacity:0}}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- Reusable icons -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.04 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88m8.41-18.3A11.81 11.81 0 0 0 12.04 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.49-8.41"/></symbol>
+    <symbol id="i-call" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="logo" viewBox="0 0 282 300"><polygon points="5,0 147,0 280,145 137,145" fill="#0B6DB3"/><polygon points="130,164 270,164 147,300 0,300" fill="#F7981D"/></symbol>
+  </defs>
+</svg>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#" class="brand" aria-label="KTR Tech home"><svg><use href="#logo"/></svg>KTR<small>TECH</small></a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#websites">Websites</a>
+      <a href="#how">How it works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="tel:+256703918894"><svg><use href="#i-call"/></svg><span class="call-txt">Call</span></a>
+      <a class="btn btn-wa btn-sm" href="#" data-wa="Hello KTR Tech! 👋 I'd like to talk about a project."><svg><use href="#i-wa"/></svg>WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><i></i> Online now. Chat with us on WhatsApp</span>
+      <h1>Building <span class="b">Software</span><br>That Moves You <span class="o">Forward</span></h1>
+      <p class="lead">KTR Tech designs and builds websites, mobile apps and business systems that help you look professional, reach more customers and work smarter.</p>
+      <div class="hero-cta">
+        <a class="btn btn-wa" href="#" data-wa="Hello KTR Tech! 👋 I need a website / software. Can we talk?"><svg><use href="#i-wa"/></svg>Chat on WhatsApp</a>
+        <a class="btn btn-orange" href="tel:+256703918894"><svg><use href="#i-call"/></svg>Call +256 703 918 894</a>
+      </div>
+      <div class="hero-note">
+        <span><svg><use href="#i-check"/></svg>Free consultation</span>
+        <span><svg><use href="#i-check"/></svg>Works on phone &amp; computer</span>
+        <span><svg><use href="#i-check"/></svg>Support after launch</span>
+      </div>
+    </div>
+    <div class="visual" aria-hidden="true">
+      <div class="browser">
+        <div class="bar"><i></i><i></i><i></i><b>yourbusiness.com</b></div>
+        <div class="page"><div class="hb"></div><div class="row"><div></div><div></div><div></div></div></div>
+      </div>
+      <div class="phone"><div class="scr"><div class="t"></div><div class="l"></div><div class="l s"></div><div class="c"></div><div class="k"></div></div></div>
+      <div class="chip c2"><em>💻</em>Websites</div>
+      <div class="chip c1"><em>📱</em>Mobile Apps</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">What we build</span>
+      <h2>All kinds of software, built for you</h2>
+      <p>From a simple business website to a full system that runs your company. Tell us what you need and we'll build it.</p>
+    </div>
+    <div class="grid3">
+      <div class="card reveal">
+        <div class="ico b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3>Websites</h3>
+        <p>Beautiful, fast websites for businesses, schools, churches, hotels, NGOs and personal brands.</p>
+        <a class="more" href="#websites">Choose a website type <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="card reveal">
+        <div class="ico o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div>
+        <h3>Mobile Apps</h3>
+        <p>Android and iPhone apps that put your business in your customers' pockets.</p>
+        <a class="more" href="#" data-wa="Hello KTR Tech! 👋 I'm interested in a MOBILE APP.">Ask about apps <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="card reveal">
+        <div class="ico b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+        <h3>Business Systems</h3>
+        <p>School management, POS, stock and inventory, hospital, SACCO and accounting systems.</p>
+        <a class="more" href="#" data-wa="Hello KTR Tech! 👋 I'm interested in a BUSINESS SYSTEM (e.g. school, POS, inventory).">Ask about systems <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="card reveal">
+        <div class="ico o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L22 7H6"/></svg></div>
+        <h3>Online Shops</h3>
+        <p>Sell online with product pages, orders and payments, including Mobile Money.</p>
+        <a class="more" href="#" data-wa="Hello KTR Tech! 👋 I want an ONLINE SHOP (e-commerce) website.">Start selling online <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="card reveal">
+        <div class="ico b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+        <h3>Custom Software</h3>
+        <p>Have a unique idea? We plan, design and build software made exactly for your needs.</p>
+        <a class="more" href="#" data-wa="Hello KTR Tech! 👋 I have an idea for CUSTOM SOFTWARE. Here it is:">Share your idea <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="card reveal">
+        <div class="ico o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Hosting &amp; Support</h3>
+        <p>Domain names, hosting, business emails, updates and fixes, so you never worry.</p>
+        <a class="more" href="#" data-wa="Hello KTR Tech! 👋 I need help with HOSTING / DOMAIN / SUPPORT.">Get support <svg width="16" height="16"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WEBSITE TYPES + QUOTE FORM -->
+<section id="websites">
+  <div class="wrap types-box">
+    <div class="types reveal">
+      <span class="eyebrow">Get your website</span>
+      <h2>What kind of website do you want?</h2>
+      <p>Tap your type below and it opens WhatsApp with your request ready to send. Or fill the short form and tell us everything.</p>
+      <div class="tlist" id="tlist"></div>
+      <div class="tip"><svg><use href="#i-wa"/></svg>We reply on WhatsApp, usually within minutes.</div>
+    </div>
+
+    <form class="form reveal" id="quote" autocomplete="on">
+      <h3>Tell us about your project</h3>
+      <p>This sends your details straight to our WhatsApp. No email, no waiting.</p>
+      <div class="f2">
+        <div class="field"><label for="q-name">Your name</label><input id="q-name" placeholder="e.g. Sarah" required></div>
+        <div class="field"><label for="q-biz">Business / organisation</label><input id="q-biz" placeholder="e.g. Sunrise Hotel"></div>
+      </div>
+      <div class="f2">
+        <div class="field"><label for="q-type">What do you need?</label>
+          <select id="q-type"></select></div>
+        <div class="field"><label for="q-when">When do you need it?</label>
+          <select id="q-when"><option>As soon as possible</option><option>Within 2 weeks</option><option>Within 1 month</option><option>Just asking for now</option></select></div>
+      </div>
+      <div class="field"><label for="q-msg">Describe what you want</label><textarea id="q-msg" placeholder="Pages you want, features, examples of websites you like, your budget..."></textarea></div>
+      <button class="btn btn-wa" type="submit"><svg><use href="#i-wa"/></svg>Send on WhatsApp</button>
+      <div class="or">Prefer to talk? <a href="tel:+256703918894">Call +256 703 918 894</a></div>
+    </form>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="steps" id="how">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>From idea to live in 4 easy steps</h2>
+      <p>No complicated process. Just chat with us and we take care of the rest.</p>
+    </div>
+    <div class="grid4">
+      <div class="step reveal"><div class="ico o"><svg><use href="#i-wa"/></svg></div><h3>Chat with us</h3><p>Message or call us and tell us what you want.</p></div>
+      <div class="step reveal"><div class="ico b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>We plan it</h3><p>We agree on the design, features, price and timeline.</p></div>
+      <div class="step reveal"><div class="ico o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div><h3>We build it</h3><p>You see progress and give feedback along the way.</p></div>
+      <div class="step reveal"><div class="ico b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/></svg></div><h3>You go live</h3><p>We launch it and keep supporting you after.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section>
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow">Why KTR Tech</span>
+      <h2>Software you can be proud of</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why reveal"><div class="ico b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg></div><div><h3>Mobile friendly</h3><p>Looks great on every phone, tablet and computer.</p></div></div>
+      <div class="why reveal"><div class="ico o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg></div><div><h3>Fast delivery</h3><p>Clear timelines and quick turnaround on every project.</p></div></div>
+      <div class="why reveal"><div class="ico b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .9-3 2s1 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.4 0-2.6-.6-3-1.5M12 6v2m0 8v2"/></svg></div><div><h3>Fair pricing</h3><p>Packages for small businesses and big organisations alike.</p></div></div>
+      <div class="why reveal"><div class="ico o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div><div><h3>Found on Google</h3><p>Built so customers can find you when they search.</p></div></div>
+      <div class="why reveal"><div class="ico b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div><h3>Safe &amp; secure</h3><p>Secure hosting, SSL and backups to protect your data.</p></div></div>
+      <div class="why reveal"><div class="ico o"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></div><div><h3>Real support</h3><p>Talk to a real person on WhatsApp whenever you need help.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta" id="contact">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <h2>Ready to build something great?</h2>
+      <p>Send us a message on WhatsApp or call us directly. Your consultation is free.</p>
+      <div class="row">
+        <a class="btn btn-wa" href="#" data-wa="Hello KTR Tech! 👋 I'm ready to start my project."><svg><use href="#i-wa"/></svg>Chat on WhatsApp</a>
+        <a class="btn btn-orange" href="tel:+256703918894"><svg><use href="#i-call"/></svg>Call us now</a>
+      </div>
+      <div class="num">+256 703 918 894</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="brand"><svg><use href="#logo"/></svg>KTR<small>TECH</small></div>
+        <p>Building software that moves you forward. Websites, mobile apps and business systems for every kind of business.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul><li><a href="#websites">Websites</a></li><li><a href="#services">Mobile apps</a></li><li><a href="#services">Business systems</a></li><li><a href="#services">Hosting &amp; support</a></li></ul>
+      </div>
+      <div>
+        <h4>Contact us</h4>
+        <ul>
+          <li><a href="#" data-wa="Hello KTR Tech! 👋">WhatsApp: +256 703 918 894</a></li>
+          <li><a href="tel:+256703918894">Call: +256 703 918 894</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy"><span>© <span id="yr"></span> KTR Tech. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</footer>
+
+<div class="fab-tip">Need a website? Chat with us 👋</div>
+<a class="fab" href="#" data-wa="Hello KTR Tech! 👋 I need a website / software." aria-label="Chat with KTR Tech on WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<script>
+  const PHONE = "256703918894";
+  const waLink = t => "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(t);
+
+  // Every element with data-wa opens WhatsApp with that message pre-written
+  document.querySelectorAll("[data-wa]").forEach(a => {
+    a.href = waLink(a.dataset.wa);
+    a.target = "_blank"; a.rel = "noopener";
+  });
+
+  // Website types: buttons + the form's dropdown use the same list
+  const TYPES = [
+    ["🏢","Business / Company"],["🛒","Online Shop (E-commerce)"],["🏫","School"],
+    ["⛪","Church / Ministry"],["🏨","Hotel / Restaurant"],["🏠","Real Estate"],
+    ["🤝","NGO / Charity"],["👤","Personal / Portfolio"],["💍","Event / Wedding"],
+    ["📰","Blog / News"],["📱","Mobile App"],["⚙️","Business System"]
+  ];
+  const tlist = document.getElementById("tlist"), sel = document.getElementById("q-type");
+  TYPES.forEach(([e,n]) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.innerHTML = "<span>"+e+"</span>"+n;
+    const isWeb = !/App|System/.test(n);
+    b.onclick = () => window.open(waLink("Hello KTR Tech! 👋\nI want a " + n.toUpperCase() + (isWeb ? " website." : ".") + "\nPlease tell me more."), "_blank");
+    tlist.appendChild(b);
+    sel.add(new Option(n + (isWeb ? " website" : "")));
+  });
+  sel.add(new Option("Something else"));
+
+  // Quote form -> WhatsApp message
+  document.getElementById("quote").addEventListener("submit", e => {
+    e.preventDefault();
+    const v = id => document.getElementById(id).value.trim();
+    const lines = [
+      "Hello KTR Tech! 👋",
+      "",
+      "*Name:* " + v("q-name"),
+      v("q-biz") ? "*Business:* " + v("q-biz") : "",
+      "*I need:* " + v("q-type"),
+      "*When:* " + v("q-when"),
+      v("q-msg") ? "*Details:* " + v("q-msg") : ""
+    ].filter((l,i) => l || i === 1);
+    window.open(waLink(lines.join("\n")), "_blank");
+  });
+
+  // Header background on scroll + reveal on scroll
+  const hdr = document.querySelector("header");
+  const onScroll = () => hdr.classList.toggle("scrolled", scrollY > 30);
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
+  const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), {threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  document.getElementById("yr").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
