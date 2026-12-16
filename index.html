@@ -281,6 +281,54 @@
   @keyframes drift{to{background-position:48px 80px}}
   @keyframes wmdrift{to{transform:translateX(-60px)}}
   @media (max-width:600px){.hero .wm{width:420px;height:447px;right:-180px;top:auto;bottom:-60px}}
+  /* ---- solid header so it reads well over the white panel ---- */
+  header{background:rgba(14,30,51,.96);box-shadow:0 6px 24px rgba(0,0,0,.18)}
+
+  /* ---- hero: white side panel like the logo ---- */
+  .hero::after{content:"";position:absolute;top:0;right:0;bottom:0;width:44%;background:#fff;clip-path:polygon(24% 0,100% 0,100% 100%,0 100%);z-index:0}
+  .hero-grid{z-index:1}
+  .hero .wm{right:auto;left:-260px;top:auto;bottom:-260px}
+  .visual{height:500px}
+  .ph{position:absolute;overflow:hidden;background:#dde6ef;box-shadow:0 30px 70px rgba(14,30,51,.35)}
+  .ph img{width:100%;height:100%;object-fit:cover;display:block}
+  .ph-main{right:0;top:0;width:86%;height:390px;border-radius:26px}
+  .ph-sm{left:0;bottom:0;width:44%;height:210px;border-radius:22px;border:7px solid #fff}
+  .deco{position:absolute;right:-30px;bottom:30px;width:110px;height:117px;z-index:2;filter:drop-shadow(0 10px 20px rgba(14,30,51,.25))}
+  .visual .chip{z-index:3}
+  .visual .chip.c2{left:22%;top:-18px}
+  .visual .chip.c1{right:40px;bottom:92px}
+  .chip.c3{left:47%;bottom:-14px;animation-delay:-3.5s}
+  .chip.c3 em{background:#E8F9EE}
+  @media (max-width:960px){
+    .hero::after{display:none}
+    .visual{background:#fff;border-radius:28px;height:420px;margin-top:20px}
+    .ph-main{right:14px;top:14px;width:calc(100% - 28px);height:250px;border-radius:18px}
+    .ph-sm{left:14px;bottom:14px;width:52%;height:150px;border-radius:16px;border-width:5px}
+    .deco{right:18px;bottom:40px;width:70px;height:75px}
+    .visual .chip.c2{left:26px;top:26px}
+    .visual .chip.c1{right:16px;bottom:120px}
+    .chip.c3{left:auto;right:16px;bottom:22px}
+  }
+
+  @media (max-width:960px){.visual .chip.c1,.visual .chip.c3,.deco{display:none}}
+  /* ---- about ---- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+  @media (max-width:900px){.about-grid{grid-template-columns:1fr;gap:40px}}
+  .about-pics{position:relative;height:520px}
+  .about-pics .ph{box-shadow:0 24px 60px rgba(14,30,51,.2)}
+  .about-pics .a1{left:0;top:0;width:76%;height:390px;border-radius:24px}
+  .about-pics .a2{right:0;bottom:0;width:56%;height:250px;border-radius:22px;border:8px solid #fff}
+  .about-pics .loc{position:absolute;left:24px;bottom:34px;background:linear-gradient(160deg,var(--ink),#173A63);color:#fff;border-radius:18px;padding:18px 22px;display:flex;gap:14px;align-items:center;box-shadow:0 20px 40px rgba(14,30,51,.3);z-index:2}
+  .about-pics .loc svg{width:34px;height:36px;flex:none}
+  .about-pics .loc b{display:block;font:700 17px Poppins}
+  .about-pics .loc span{font-size:14px;color:#A9BED6}
+  @media (max-width:520px){.about-pics{height:420px}.about-pics .a1{height:300px;width:84%}.about-pics .a2{height:190px;width:62%}.about-pics .loc{left:12px;bottom:12px;padding:14px 16px}}
+  .about h2{font-size:clamp(30px,3.6vw,42px);font-weight:800;margin-bottom:16px}
+  .about p{color:var(--muted);font-size:17px;margin-bottom:14px}
+  .about .checks{margin:22px 0 30px}
+  .about .row{display:flex;gap:14px;flex-wrap:wrap}
+  .btn-line{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+  .btn-line:hover{border-color:var(--navy)}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"LocalBusiness","name":"KTR Tech",
@@ -311,6 +359,7 @@
   <div class="wrap nav">
     <a href="#" class="brand" aria-label="KTR Tech home"><svg><use href="#logo"/></svg>KTR<small>TECH</small></a>
     <nav class="nav-links">
+      <a href="#about">About</a>
       <a href="#services">Services</a>
       <a href="#work">Our Work</a>
       <a href="#prices">Prices</a>
@@ -343,14 +392,39 @@
         <span><svg><use href="#i-pin"/></svg>Kansanga–Muyenga, Kampala</span>
       </div>
     </div>
-    <div class="visual" aria-hidden="true">
-      <div class="browser">
-        <div class="bar"><i></i><i></i><i></i><b>yourbusiness.com</b></div>
-        <div class="page"><div class="hb"></div><div class="row"><div></div><div></div><div></div></div></div>
+    <div class="visual">
+      <div class="ph ph-main"><img src="https://images.unsplash.com/photo-1528901166007-3784c7dd3653?auto=format&fit=crop&w=1000&q=80" alt="Software developers working together on laptops" loading="eager"></div>
+      <div class="ph ph-sm"><img src="https://images.unsplash.com/photo-1726690330713-18c0c0efbdc0?auto=format&fit=crop&w=600&q=80" alt="Developer working on a laptop" loading="eager"></div>
+      <svg class="deco" aria-hidden="true"><use href="#logo"/></svg>
+      <div class="chip c2" aria-hidden="true"><em>💻</em>Websites &amp; Apps</div>
+      <div class="chip c1" aria-hidden="true"><em>⚙️</em>Business Systems</div>
+      <div class="chip c3" aria-hidden="true"><em>💰</em>From UGX 400,000</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-pics reveal">
+      <div class="ph a1"><img src="https://images.unsplash.com/photo-1531498860502-7c67cf02f657?auto=format&fit=crop&w=1000&q=80" alt="Developers writing code on laptops" loading="lazy"></div>
+      <div class="ph a2"><img src="https://images.unsplash.com/photo-1573164574397-dd250bc8a598?auto=format&fit=crop&w=800&q=80" alt="A planning meeting around a table" loading="lazy"></div>
+      <div class="loc"><svg><use href="#logo"/></svg><div><b>Based in Kampala</b><span>Kansanga–Muyenga · We come to you</span></div></div>
+    </div>
+    <div class="reveal">
+      <span class="eyebrow">Who we are</span>
+      <h2>Your technology partner in Kampala</h2>
+      <p>KTR Tech is a software company based in Kansanga–Muyenga, Kampala. We design and build websites, mobile apps and business systems for businesses, schools, churches, NGOs and projects of every size.</p>
+      <p>Most of our work is mobile: we come to you, listen to what you need, and build software that fits your business and your budget.</p>
+      <ul class="checks">
+        <li><svg><use href="#i-check"/></svg>Websites, apps and systems under one roof</li>
+        <li><svg><use href="#i-check"/></svg>Real projects delivered: ADA Candles, Smart Water, SLB Petroleum and more</li>
+        <li><svg><use href="#i-check"/></svg>Prices from UGX 400,000, all negotiable</li>
+      </ul>
+      <div class="row">
+        <a class="btn btn-wa" href="#" data-wa="Hello KTR Tech! 👋 I'd like to talk about a project."><svg><use href="#i-wa"/></svg>Talk to us</a>
+        <a class="btn btn-line" href="#work">See our work <svg><use href="#i-arrow"/></svg></a>
       </div>
-      <div class="phone"><div class="scr"><div class="t"></div><div class="l"></div><div class="l s"></div><div class="c"></div><div class="k"></div></div></div>
-      <div class="chip c2"><em>💻</em>Websites</div>
-      <div class="chip c1"><em>📱</em>Mobile Apps</div>
     </div>
   </div>
 </section>
@@ -579,7 +653,7 @@
         </ul>
       </div>
     </div>
-    <div class="copy"><span>© <span id="yr"></span> KTR Tech. All rights reserved.</span><a href="#top">Back to top ↑</a></div>
+    <div class="copy"><span>© <span id="yr"></span> KTR Tech. All rights reserved. · Photos: Unsplash</span><a href="#top">Back to top ↑</a></div>
   </div>
 </footer>
 
